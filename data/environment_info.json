@@ -1,0 +1,19 @@
+{
+  "os": "Linux-6.6.87.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i5-1335U",
+  "cpu_count_logical": 12,
+  "ram_gb": 15.47,
+  "python_version": "3.11.18",
+  "python_implementation": "CPython",
+  "python_executable": "/home/danish/miniconda3/envs/cs251_t6/bin/python",
+  "libraries": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "pytest": "9.1.1"
+  },
+  "seed": 251,
+  "repeats": 7,
+  "cap_seconds": 60.0
+}

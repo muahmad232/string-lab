@@ -1,0 +1,30 @@
+  101: 2026-11-20 00:02:51 [nginx] 10.60.33.48 POST /api/v1/orders status=200 latency=158ms
+  102: 2026-11-20 00:02:53 [nginx] 10.137.164.146 GET /login status=201 latency=130ms
+  103: 2026-11-20 00:02:55 [nginx] 10.126.245.103 HEAD /search?q=algorithms status=200 latency=67ms
+  104: 2026-11-20 00:02:56 [nginx] 10.60.64.38 GET /api/v1/checkout -> ERROR 503 Service Unavailable upstream=pool-2
+  105: 2026-11-20 00:02:58 [nginx] 10.254.102.180 PUT /api/v1/products status=204 latency=42ms
+  106: 2026-11-20 00:03:00 [nginx] 10.1.223.190 GET /api/v1/users status=200 latency=93ms
+  107: 2026-11-20 00:03:01 [nginx] 10.106.23.155 HEAD /api/v1/users status=301 latency=73ms
+  108: 2026-11-20 00:03:03 [nginx] 10.103.71.160 GET /static/styles.css status=200 latency=47ms
+  109: 2026-11-20 00:03:05 [nginx] 10.36.238.189 HEAD /static/app.js status=200 latency=9ms
+  110: 2026-11-20 00:03:07 [nginx] 10.233.69.168 HEAD /search?q=algorithms status=304 latency=158ms
+  111: 2026-11-20 00:03:08 [nginx] 10.212.37.129 POST /static/app.js status=301 latency=98ms
+  112: 2026-11-20 00:03:10 [sshd] Failed password for root from 10.76.129.82 port 59783 ssh2
+  113: 2026-11-20 00:03:12 [nginx] 10.86.104.126 HEAD /docs/index.html status=200 latency=17ms
+  114: 2026-11-20 00:03:13 [nginx] 10.151.165.75 HEAD /api/v1/orders status=304 latency=171ms
+  115: 2026-11-20 00:03:15 [nginx] 10.18.216.4 PUT /static/app.js status=304 latency=5ms
+  116: 2026-11-20 00:03:17 [nginx] 10.92.6.127 HEAD /api/v1/products status=201 latency=166ms
+  117: 2026-11-20 00:03:18 [nginx] 10.147.39.222 HEAD /api/v1/products status=200 latency=41ms
+  118: 2026-11-20 00:03:20 [nginx] 10.36.185.125 PUT /static/app.js status=404 latency=120ms
+  119: 2026-11-20 00:03:22 [db-proxy] 10.40.171.219 query rejected: SQLSTATE[42000] syntax error near UNION SELECT
+  120: 2026-11-20 00:03:24 [nginx] 10.184.246.16 HEAD /search?q=algorithms status=301 latency=95ms
+  121: 2026-11-20 00:03:25 [nginx] 10.43.159.227 HEAD /healthz status=200 latency=141ms
+  122: 2026-11-20 00:03:27 [nginx] 10.17.123.18 GET /docs/index.html status=200 latency=118ms
+  123: 2026-11-20 00:03:29 [nginx] 10.166.208.118 POST /docs/index.html status=200 latency=17ms
+  124: 2026-11-20 00:03:30 [nginx] 10.66.59.168 GET /api/v1/users status=200 latency=63ms
+  125: 2026-11-20 00:03:32 [nginx] 10.109.13.3 PUT /api/v1/users status=204 latency=137ms
+  126: 2026-11-20 00:03:34 [worker-04] FATAL java.lang.OutOfMemoryError: Java heap space pid=1885
+  127: 2026-11-20 00:03:35 [nginx] 10.82.125.202 GET /search?q=algorithms status=301 latency=177ms
+  128: 2026-11-20 00:03:37 [nginx] 10.119.169.2 GET /dashboard status=200 latency=179ms
+  129: 2026-11-20 00:03:39 [nginx] 10.43.124.251 POST /healthz status=201 latency=67ms
+  130: 2026-11-20 00:03:41 [nginx] 10.149.44.129 PUT /search?q=algorithms status=404 latency=51ms

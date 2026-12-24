@@ -1,0 +1,14 @@
+name: cs251_t6
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - matplotlib
+  - numpy
+  - pandas
+  - pytest
+  - pip
+  - pip:
+      - weasyprint
+      - python-pptx
+      - pypdf

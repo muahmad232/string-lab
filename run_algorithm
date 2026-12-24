@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Wrapper script for CS-251 standard execution format:
+#   ./run_algorithm --algorithm <naive|rabin_karp|kmp> --input <file>
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$SCRIPT_DIR/src/run_algorithm.py" "$@"

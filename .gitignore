@@ -1,0 +1,117 @@
+# Python environments and locally downloaded runtimes
+.venv/
+venv/
+env/
+ENV/
+.python/
+.conda/
+.tox/
+.nox/
+
+# Python bytecode, packaging output and tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+*.whl
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.pyre/
+.hypothesis/
+.ipynb_checkpoints/
+.cache/
+pip-wheel-metadata/
+
+# JavaScript dependencies, build caches and package-manager logs
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+.yarn/install-state.gz
+.vite/
+.vite-temp/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test artifacts and coverage (keep test source files)
+test-results/
+playwright-report/
+playwright/.cache/
+blob-report/
+coverage/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+junit.xml
+pytest.xml
+
+# Local environment files and credentials; keep safe deployment templates
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.direnv/
+.pypirc
+.netrc
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local hosting metadata (keep render.yaml, vercel.json and lock files)
+.vercel/
+.render/
+
+# Editor / operating-system files; keep shared VS Code tasks and extensions
+.idea/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+*.code-workspace
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Logs, process state, temporary files, backups and Office lock files
+*.log
+*.pid
+*.pid.lock
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+~$*
+.~lock.*#
+
+# Reproducible local submission archives and report build intermediates
+/CS251_Project_Group04_T6*.zip
+/report/*.aux
+/report/*.toc
+/report/*.out
+/report/*.fls
+/report/*.fdb_latexmk
+/report/*.synctex.gz
+
+# Intentionally tracked: source and tests, dependency lock files, .python-version,
+# CI/deployment configs, raw datasets, backend/core and backend/data snapshots,
+# course report/slides/Word script, figures and recorded experiment results.

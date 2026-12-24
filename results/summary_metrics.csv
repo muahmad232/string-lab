@@ -1,0 +1,13 @@
+family,outcome,kmp,naive,rabin_karp
+adverse_unary,successful,184.6259,2012.3082,2416.558
+adverse_unary,unsuccessful,119.3581,1077.6628,170.7791
+natural_english,successful,105.2004,81.8063,334.4912
+natural_english,unsuccessful,59.2157,74.8947,162.3403
+random_sigma2,successful,166.656,156.9581,321.2127
+random_sigma2,unsuccessful,207.0023,190.4505,323.9155
+random_sigma26,successful,92.6904,261.9703,575.0305
+random_sigma26,unsuccessful,91.1066,105.0023,257.4989
+random_sigma4,successful,143.9352,208.4338,398.065
+random_sigma4,unsuccessful,288.0616,228.6095,441.4617
+repeated_prefix,successful,91.9274,359.7156,548.2034
+repeated_prefix,unsuccessful,95.0012,354.9066,166.1189

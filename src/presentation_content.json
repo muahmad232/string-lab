@@ -1,0 +1,115 @@
+{
+  "title": "StringLab presentation script",
+  "subtitle": "CS-251 Design and Analysis of Algorithms, Group 04, Topic T6",
+  "duration_seconds": 290,
+  "members": [
+    {"id":"danish","name":"Syed Danish Abbas","cms":"463657","role":"Problem, architecture and Naive","range":"Slides 1–4","window":"0:00–1:35","seconds":95,"handoff":"Waleed will now explain how hashing changes the search."},
+    {"id":"waleed","name":"Muhammad Waleed Younas","cms":"461215","role":"Rabin–Karp, collision verification and server logs","range":"Slides 5–7","window":"1:35–3:10","seconds":95,"handoff":"Ahmad will explain how KMP avoids repeating the same work."},
+    {"id":"ahmad","name":"Muhammad Ahmad","cms":"479599","role":"KMP, experimental evidence and conclusion","range":"Slides 8–11","window":"3:10–4:50","seconds":100,"handoff":"Thank you. We are ready for your questions."}
+  ],
+  "slides": [
+    {
+      "key":"cover","number":1,"title":"Exact string matching","owner":"danish","seconds":10,"window":"0:00–0:10",
+      "speech":"Good morning. We are Group 04. StringLab compares Naive, Rabin–Karp and KMP, and makes their behaviour visible through a React interface backed by Python.",
+      "actions":["Keep the title slide visible. Introduce the topic, not each library or every group contribution."],
+      "sources":["README.md, live demo overview; frontend/src/App.tsx; backend/main.py"]
+    },
+    {
+      "key":"problem","number":2,"title":"Find every match, including overlaps","owner":"danish","seconds":20,"window":"0:10–0:30",
+      "speech":"Our input is a text and one non-empty pattern. We return every matching start index, including overlaps. In ababa, aba starts at zero and two. Each algorithm must return the same ordered positions. The comparison is about how much work it performs.",
+      "actions":["Point at the two overlapping occurrences in the diagram. Define n as text length and m as pattern length."],
+      "sources":["src/algorithms.py, problem model and search functions; tests/test_correctness.py, hand-checkable cases"]
+    },
+    {
+      "key":"architecture","number":3,"title":"One interface, original Python algorithms","owner":"danish","seconds":30,"window":"0:30–1:00",
+      "speech":"React collects the text, algorithm and experiment settings. FastAPI validates the request and runs the original Python implementation in a separate worker. It returns match positions, median runtime and optional metrics as JSON. The interface plots those results. Recorded CSV experiments stay separate from current-machine runs.",
+      "actions":["Trace the diagram from React to FastAPI to the original algorithms and back to the result. Mention that the frontend does not implement the matching algorithms."],
+      "sources":["frontend/src/api.ts; backend/models.py; backend/main.py, comparison; backend/engine.py, execute and _worker; backend/catalog.py"]
+    },
+    {
+      "key":"naive","number":4,"title":"Naive checks every alignment","owner":"danish","seconds":35,"window":"1:00–1:35",
+      "speech":"Naive aligns the pattern at each valid position and compares left to right. A mismatch ends that attempt. A full match records the start index, and the next attempt moves only one position, preserving overlaps. Its worst case is O of n times m, with constant auxiliary space. This overlap preset returns all five positions.",
+      "actions":["Switch to StringLab: Matching playground, Overlapping matches, Naive, Run algorithm.","Show indices 0, 2, 4, 6 and 8. This preset uses abababababa, longer than the five-character slide example.","Return to the slide deck. Handoff: Waleed will now explain how hashing changes the search."],
+      "sources":["src/algorithms.py, naive_search; frontend/src/App.tsx, PRESETS and Playground"]
+    },
+    {
+      "key":"rabin_karp","number":5,"title":"Rabin–Karp filters with a rolling hash","owner":"waleed","seconds":35,"window":"1:35–2:10",
+      "speech":"Rabin–Karp hashes the pattern and the current text window. A different hash rejects the window. An equal hash triggers exact character comparisons, because collisions are possible. Here, cb and ab have the same hash with modulus two. Verification rejects cb and accepts ab. A rolling update replaces the outgoing character with the incoming one in constant time.",
+      "actions":["Use the slide's three windows: cb has hash 0 but fails verification, ba has hash 1, and ab has hash 0 and matches at index 2.","For an extended demo only: choose Rabin–Karp, text cbab, pattern ab, modulus 2, then Run algorithm and inspect the hash-hit trace. The expected output is [2]."],
+      "sources":["src/algorithms.py, rabin_karp_search; backend/trace.py, rolling update and explicit verification"]
+    },
+    {
+      "key":"collisions","number":6,"title":"Hash hits still need exact verification","owner":"waleed","seconds":20,"window":"2:10–2:30",
+      "speech":"In the recorded English-text experiment, modulus seven produces 14,337 spurious hits. Every one fails verification, so the final output stays correct. The large prime produced zero spurious hits in that experiment, not a universal guarantee. Naive and Rabin–Karp use constant auxiliary space, while KMP stores a prefix array.",
+      "actions":["Point to the small-modulus row, then the large-prime row. These are recorded measurements. Do not call a spurious candidate a false final match."],
+      "sources":["data/raw_collision_results.csv, natural_english, n=100000, m=20; data/raw_memory_results.csv, m=20000"]
+    },
+    {
+      "key":"case_study","number":7,"title":"Locate incident signatures in a server log","owner":"waleed","seconds":40,"window":"2:30–3:10",
+      "speech":"Our application searches a constructed 50,000-line server log with planted signatures. The four expected counts are 47, 31, 19 and 11. We will search for ERROR 503 using KMP. The live output must agree with the planted byte offsets and line numbers, not just the count. The first matching record is on line 104.",
+      "actions":["Switch to Server-log case study. Select only KMP and the ERROR 503 signature. Click Search server log.","Point to 47 matches, the ground-truth validation message and the first matching record at line 104. Do not read its runtime as a fixed promised value.","Return to the slides. Handoff: Ahmad will explain how KMP avoids repeating the same work."],
+      "sources":["data/server_log_ground_truth.json; data/case_study_validation.json; backend/main.py, run_case"]
+    },
+    {
+      "key":"kmp","number":8,"title":"KMP reuses the longest matching border","owner":"ahmad","seconds":35,"window":"3:10–3:45",
+      "speech":"KMP first builds a prefix table. For ababd, it is zero, zero, one, two, zero. After matching abab, a mismatch reuses its longest proper border, ab, instead of restarting the text scan. In this example the prefix length falls from four to two, then zero, while the text character stays the same. Preprocessing and scanning take O of n plus m time, using O of m auxiliary space.",
+      "actions":["Point at prefix entry 3 = 2, then at the mismatch c versus d. Explain that a border is both a prefix and suffix, but shorter than the whole matched string.","If time permits, replay the Repeated prefix preset with KMP in Matching playground. The full text ababcabcabababd contains ababd at index 10. Do not add this optional replay if the main talk is running late."],
+      "sources":["src/algorithms.py, compute_prefix_function and kmp_search; backend/trace.py, KMP fallback events"]
+    },
+    {
+      "key":"method","number":9,"title":"Keep recorded evidence separate from live runs","owner":"ahmad","seconds":15,"window":"3:45–4:00",
+      "speech":"We compare identical inputs and time only the algorithm. Counting, validation and memory tracing happen separately. Experiment explorer shows original measurements. Live comparison measures this machine. The API stops overlong workers and reports skipped configurations instead of inventing results.",
+      "actions":["Name the two evidence tracks. If there is time, briefly point at Experiment explorer without running another benchmark."],
+      "sources":["backend/engine.py; backend/main.py, experiments and comparison; data/environment_info.json; data/raw_timing_results.csv"]
+    },
+    {
+      "key":"adverse","number":10,"title":"Repetition exposes the worst case","owner":"ahmad","seconds":20,"window":"4:00–4:20",
+      "speech":"The recorded adverse near-match case makes Naive repeat almost the whole pattern at every shift. At n equal to 100,000 and m equal to 500, KMP is about 143 times faster. When every window matches, Rabin–Karp must verify every match too. These measurements explain practical differences, while the loop analysis establishes the bounds.",
+      "actions":["Point at the long Naive bar for the near match. State that the data are recorded on the original machine. Do not present the plotted timings as the live result."],
+      "sources":["data/raw_timing_results.csv, scale_m, adverse_unary, n=100000, m=500; src/algorithms.py"]
+    },
+    {
+      "key":"conclusion","number":11,"title":"Choose the algorithm for the input","owner":"ahmad","seconds":30,"window":"4:20–4:50",
+      "speech":"For the final comparison, we run the same dataset through all three algorithms, then change to the adverse near-match preset. The results show why input structure matters. Naive can be competitive on ordinary text. KMP gives a linear worst-case guarantee. Rabin–Karp uses hash filtering with exact verification. No single implementation wins every workload. Thank you.",
+      "actions":["Open Live comparison. Keep all three algorithms selected. Choose Ordinary text and Run comparison. Then choose Adverse near match and Run comparison.","Keep repetitions at 3 and memory measurement off. Show the relative bars, not a pre-announced live runtime. The quick setups keep the run within the demo work budget.","If clicks or machine load take too long, run only Adverse near match and refer to the recorded English chart in appendix slide 13. Finish by 4:50; the final ten seconds are buffer."],
+      "sources":["frontend/src/App.tsx, ComparisonView quick setups; backend/main.py, comparison; src/algorithms.py"]
+    }
+  ],
+  "appendices": [
+    {"key":"summary","number":12,"owner":"ahmad","title":"Algorithm bounds at a glance","speech":"This summary separates preprocessing, matching behaviour and auxiliary storage. KMP has linear worst-case time. Naive and Rabin–Karp can take O(nm). All returned match lists additionally require O(k) space for k positions.","sources":["src/algorithms.py, all three implementations"]},
+    {"key":"english","number":13,"owner":"danish","title":"Simple matching can win on English text","speech":"For the stored successful English configuration, Naive takes about 81.8 ms and Rabin–Karp 334.5 ms, a ratio of about 4.1. KMP is fastest on the stored English miss. Early mismatches and Python overhead matter, so this does not establish a universal winner.","sources":["data/raw_timing_results.csv, scale_n, natural_english, n=1000000, m=20"]}
+  ],
+  "explanations": [
+    {"title":"Naive: compare at every valid shift","owner":"danish","paragraphs":[
+      "Let T be the text of length n and P the pattern of length m. Try start positions s from 0 through n-m. At each position, compare T[s+j] with P[j], increasing j while the characters match. A mismatch rejects that alignment. Reaching j=m means a complete occurrence, so append s to the output.",
+      "Example: T=ababa and P=aba. Shift 0 matches, shift 1 fails immediately because b differs from a, and shift 2 matches. The answer is [0, 2]. Moving the start by one, even after a match, is what preserves overlaps.",
+      "The worst case performs m comparisons at each of n-m+1 alignments: O((n-m+1)m), commonly written O(nm). For T=a^n and P=a^(m-1)b, the failure happens at the final character on every alignment. Auxiliary space is O(1), excluding the O(k) output list. A large alphabet often causes early mismatches, which can make this simple implementation fast in practice."
+    ],"source":"src/algorithms.py, naive_search"},
+    {"title":"Rabin–Karp: roll the hash, verify every hit","owner":"waleed","paragraphs":[
+      "Hash the pattern and the first m-character window as polynomial values with base d=256, modulo q. Precompute h=d^(m-1) mod q. Shift the window with next_hash=(d*(current_hash-ord(outgoing)*h)+ord(incoming)) mod q. This updates the fingerprint without hashing the whole new window.",
+      "When the window hash differs from the pattern hash, skip verification. When it agrees, compare every character until a mismatch or full match. Equal strings must hash equally, but unequal strings can also hash equally. Explicit verification rejects those spurious hits, keeping the returned positions exact.",
+      "Worked collision: T=cbab, P=ab, d=256 and q=2. The windows cb, ba and ab have hashes 0, 1 and 0. The pattern hash is 0. Reject cb after checking c versus a, skip ba by hash, and accept ab at index 2. This is a deliberately tiny modulus for teaching, not a cryptographic hash.",
+      "Preprocessing takes O(m). A useful search-cost expression is O(n+(k+c)m), where k is the number of true matches and c the number of spurious hash hits, assuming O(1) modular arithmetic. With few collisions, this is often summarized as expected O(n+km), not an unconditional linear guarantee. Collisions or many true matches can cause O(nm) verification work. Auxiliary space is O(1), excluding output."
+    ],"source":"src/algorithms.py, rabin_karp_search"},
+    {"title":"KMP: retain the useful prefix after a mismatch","owner":"ahmad","paragraphs":[
+      "The prefix table pi[j] stores the length of the longest proper prefix of P[0..j] that is also a suffix. Proper means shorter than that whole substring. For P=ababd, the table is [0, 0, 1, 2, 0]. For the prefix abab, the longest proper border is ab, so pi[3]=2.",
+      "During the scan, q records the number of currently matched pattern characters. If P[q] differs from the current text character, replace q with pi[q-1] while q is positive. This keeps a shorter candidate prefix that could still lead to a match. The text index does not move backwards.",
+      "In T=ababcabcabababd, the first four characters match abab, then text[4]=c differs from P[4]=d. The fallbacks are q=4 to q=2 to q=0, all while examining the same c. Later, the full pattern ends at text index 14 and begins at 10. After a match, resetting q to pi[m-1] preserves possible overlaps.",
+      "Prefix construction is O(m), and amortized scanning is O(n), giving O(n+m) worst-case time and O(m) auxiliary space. The submitted clean code can compare a successful pair in both a while condition and an if. Its asymptotic bound stays linear, but do not promise at most 2n actual scan comparisons. The API counts the actual clean function in a separate pass."
+    ],"source":"src/algorithms.py, compute_prefix_function and kmp_search; backend/engine.py, count_operations"}
+  ],
+  "viva": [
+    ["Why is the React application not the algorithmic contribution?","It is a presentation layer. FastAPI imports and executes the existing Python algorithms. The assessed comparison still concerns correctness, complexity and controlled experiments."],
+    ["Does a hash collision produce a false returned match?","No. A hash hit triggers character verification. Only an exact match is returned."],
+    ["Why can Rabin–Karp be slow even with no spurious hits?","Every true match still requires verification. For repeated a characters and an all-matching pattern, many windows each cost O(m). Rolling modular arithmetic also adds constant-factor cost."],
+    ["What does a KMP prefix-table entry mean?","The longest proper prefix of the pattern prefix that is also its suffix. It tells us how much of the previous match can remain useful."],
+    ["Does KMP move the text index backwards?","No. Mismatch handling follows shorter pattern borders while retaining the current text position."],
+    ["Are all memory numbers auxiliary-space measurements?","No. Live optional peak allocations include the result list. The original memory sweep uses zero matches, which isolates auxiliary allocations."],
+    ["Why do live timings differ from the report?","The machine, interpreter, workload and measurement noise can differ. Recorded charts retain the original environment. Live results are labeled separately."],
+    ["Does the 12-second limit change the asymptotic complexity?","No. It is an API safety limit implemented with killable worker processes. The algorithmic bounds come from the implementations, not the timeout."],
+    ["Why was an algorithm skipped?","The live demo conservatively skips custom or generated quadratic workloads above its work estimate. Reduce n, m or repetitions. KMP may still run. The fixed bundled log bypasses that estimate, but not the deadline."],
+    ["Is the server log real production data?","No. It is realistically constructed with fixed seed 251 and planted signatures. It has reproducible ground-truth counts and positions."],
+    ["What happens when the pattern is empty or longer than the text?","Empty patterns are rejected. A longer pattern returns no matches. Empty text with a non-empty pattern also has no matches."],
+    ["What is the scope of the verification claim?","The existing tests and live reference checks support the tested implementation. They do not replace correctness reasoning. The baseline validation in this work included 66 original tests, 20 API tests, and desktop/mobile browser flows."]
+  ]
+}

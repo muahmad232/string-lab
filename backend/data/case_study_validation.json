@@ -1,0 +1,236 @@
+{
+  "log_file": "server_log.txt",
+  "num_lines": 50000,
+  "text_length_n": 4260707,
+  "repeats": 7,
+  "all_validations_passed": true,
+  "excerpt_file": "server_log_excerpt_30.txt",
+  "excerpt_line_range": [
+    101,
+    130
+  ],
+  "excerpt_planted": {
+    "104": "ERROR 503",
+    "112": "Failed password for root",
+    "119": "SQLSTATE[42000]",
+    "126": "OutOfMemoryError: Java heap space"
+  },
+  "signatures": {
+    "ERROR 503": {
+      "pattern": "ERROR 503",
+      "pattern_length_m": 9,
+      "ground_truth_count": 47,
+      "grep_count": 47,
+      "grep_matches_ground_truth": true,
+      "sample_line_numbers": [
+        104,
+        2944,
+        3677,
+        4543,
+        4630,
+        5683,
+        8536,
+        8752,
+        9085,
+        9633
+      ],
+      "sample_byte_offsets": [
+        8770,
+        250481,
+        313062,
+        386914,
+        394355,
+        484037,
+        727067,
+        745540,
+        773869,
+        820588
+      ],
+      "algorithms": {
+        "naive": {
+          "match_count": 47,
+          "median_time_ms": 561.6679,
+          "comparisons": 4286037,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "rabin_karp": {
+          "match_count": 47,
+          "median_time_ms": 1710.7936,
+          "comparisons": 423,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "kmp": {
+          "match_count": 47,
+          "median_time_ms": 897.9086,
+          "comparisons": 4285677,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        }
+      }
+    },
+    "Failed password for root": {
+      "pattern": "Failed password for root",
+      "pattern_length_m": 24,
+      "ground_truth_count": 31,
+      "grep_count": 31,
+      "grep_matches_ground_truth": true,
+      "sample_line_numbers": [
+        112,
+        3363,
+        7027,
+        8875,
+        10586,
+        10658,
+        10959,
+        12126,
+        12349,
+        13831
+      ],
+      "sample_byte_offsets": [
+        9452,
+        286252,
+        598258,
+        756034,
+        901779,
+        907913,
+        933515,
+        1033225,
+        1052229,
+        1178816
+      ],
+      "algorithms": {
+        "naive": {
+          "match_count": 31,
+          "median_time_ms": 517.1445,
+          "comparisons": 4261408,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "rabin_karp": {
+          "match_count": 31,
+          "median_time_ms": 1190.476,
+          "comparisons": 744,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "kmp": {
+          "match_count": 31,
+          "median_time_ms": 378.1205,
+          "comparisons": 4260741,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        }
+      }
+    },
+    "SQLSTATE[42000]": {
+      "pattern": "SQLSTATE[42000]",
+      "pattern_length_m": 15,
+      "ground_truth_count": 19,
+      "grep_count": 19,
+      "grep_matches_ground_truth": true,
+      "sample_line_numbers": [
+        119,
+        1447,
+        2693,
+        3448,
+        6073,
+        10926,
+        20788,
+        26521,
+        27081,
+        27144
+      ],
+      "sample_byte_offsets": [
+        10090,
+        123025,
+        229174,
+        293585,
+        517194,
+        930770,
+        1772177,
+        2260562,
+        2308130,
+        2313520
+      ],
+      "algorithms": {
+        "naive": {
+          "match_count": 19,
+          "median_time_ms": 423.6903,
+          "comparisons": 4273682,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "rabin_karp": {
+          "match_count": 19,
+          "median_time_ms": 1105.9846,
+          "comparisons": 285,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "kmp": {
+          "match_count": 19,
+          "median_time_ms": 403.2403,
+          "comparisons": 4273426,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        }
+      }
+    },
+    "OutOfMemoryError: Java heap space": {
+      "pattern": "OutOfMemoryError: Java heap space",
+      "pattern_length_m": 33,
+      "ground_truth_count": 11,
+      "grep_count": 11,
+      "grep_matches_ground_truth": true,
+      "sample_line_numbers": [
+        85,
+        126,
+        7302,
+        15641,
+        25129,
+        26600,
+        29528,
+        32123,
+        32250,
+        43111
+      ],
+      "sample_byte_offsets": [
+        7112,
+        10700,
+        621744,
+        1333346,
+        2142134,
+        2267302,
+        2516764,
+        2737660,
+        2748387,
+        3673480
+      ],
+      "algorithms": {
+        "naive": {
+          "match_count": 11,
+          "median_time_ms": 399.7878,
+          "comparisons": 4273742,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "rabin_karp": {
+          "match_count": 11,
+          "median_time_ms": 1254.6809,
+          "comparisons": 363,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        },
+        "kmp": {
+          "match_count": 11,
+          "median_time_ms": 479.2605,
+          "comparisons": 4273444,
+          "spurious_hits": 0,
+          "validated_against_gt_and_grep": true
+        }
+      }
+    }
+  }
+}

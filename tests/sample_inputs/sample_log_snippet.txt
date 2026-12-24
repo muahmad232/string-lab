@@ -1,0 +1,5 @@
+PATTERN:ERROR 503
+2026-11-20 00:01:02 [nginx] 10.0.1.5 GET /healthz status=200 latency=4ms
+2026-11-20 00:01:04 [nginx] 10.0.1.8 GET /api/v1/checkout -> ERROR 503 Service Unavailable upstream=pool-2
+2026-11-20 00:01:05 [nginx] 10.0.1.9 GET /api/v1/users status=200 latency=11ms
+2026-11-20 00:01:07 [nginx] 10.0.1.12 GET /api/v1/checkout -> ERROR 503 Service Unavailable upstream=pool-2
