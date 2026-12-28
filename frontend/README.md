@@ -1,5 +1,8 @@
 # StringLab React demo
 
+For every page, control, input-family selection and result metric, read the
+[complete algorithms and website guide](../ALGORITHMS_AND_WEBSITE_README.md).
+
 React + TypeScript + Vite, with Recharts, Lucide icons and bundled font assets.
 All algorithm execution happens in FastAPI, not in JavaScript. The app has no
 external service, API-key or Google Fonts dependency.

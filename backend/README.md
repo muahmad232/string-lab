@@ -1,5 +1,8 @@
 # StringLab API
 
+For algorithm explanations, dataset provenance and every website control, see the
+[complete algorithms and website guide](../ALGORITHMS_AND_WEBSITE_README.md).
+
 FastAPI companion to the CS-251 string-matching project. This folder is a
 self-contained installable Python package: `core/` contains byte-identical copies
 of the original algorithms/generators and `data/` bundles the required evidence.

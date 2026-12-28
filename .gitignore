@@ -115,3 +115,4 @@ $RECYCLE.BIN/
 # Intentionally tracked: source and tests, dependency lock files, .python-version,
 # CI/deployment configs, raw datasets, backend/core and backend/data snapshots,
 # course report/slides/Word script, figures and recorded experiment results.
+ALGORITHMS_AND_WEBSITE_README.md

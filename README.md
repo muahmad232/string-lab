@@ -1,5 +1,9 @@
 # CS-251 Semester Project — Group 04 — Topic T6: String Matching
 
+**Detailed learning guide:** [Algorithms, datasets and complete website README](ALGORITHMS_AND_WEBSITE_README.md)
+explains all three algorithms and their time/space bounds, every website control,
+alphabet choices, dataset sources, input lengths, traces and benchmark interpretation.
+
 ## Live demo: StringLab
 
 **Deploy from GitHub:** use `backend` as the Render Web Service root and
@@ -200,8 +204,8 @@ rerun or change the original algorithm experiments.
 | Algorithm | Preproc. | Expected Time | Worst-Case Time | Aux. Space | Key Empirical Takeaway |
 |---|---|---|---|---|---|
 | **Naïve** | $O(1)$ | $O(n)$ on large $\|\Sigma\|$ | $O(nm)$ | $O(1)$ (~200 B) | Fastest or tied on high-entropy English text & ASCII logs (~1.00–1.04 cmp/char), but **143× slower** than KMP on adverse `a^n` (`n=10^5, m=500`). |
-| **Rabin–Karp** | $\Theta(m)$ | $O(n + km)$ (prime $q=10^9+7$) | $O(nm)$ | $O(1)$ (~360 B) | Zero spurious hits with $q=10^9+7$; beats Naïve on adverse misses, but **161× slower** than KMP on all-matching `a^n` and 2–3× slower on single-pattern prose due to rolling-hash arithmetic. |
-| **KMP** | $\Theta(m)$ | $\Theta(n + m)$ | $\Theta(n + m)$ | $\Theta(m)$ (~40 B/char) | Sole algorithm with strict linear worst-case guarantee ($\le 2n$ scan comparisons); wins 9/12 large-scale tests and dominates adverse/periodic inputs. |
+| **Rabin–Karp** | $\Theta(m)$ | $O(n + km)$ with few collisions | $O(nm)$ | $O(1)$ (~360 B) | Zero observed spurious hits at $q=10^9+7$ in the recorded sweep, not a universal guarantee. Repeated true matches still require verification; about **161× slower** than KMP on the recorded unary all-match case. |
+| **KMP** | $\Theta(m)$ | $\Theta(n + m)$ | $\Theta(n + m)$ | $\Theta(m)$ (~40 B/char) | Linear worst-case time; wins **8/12** recorded text-size workloads at $n=10^6$. The clean implementation can repeat comparisons, so do not claim a strict $2n$ actual scan-comparison bound. |
 
 ---
 
@@ -211,4 +215,4 @@ rerun or change the original algorithm experiments.
 - **OS:** Linux 6.6.87.1-microsoft-standard-WSL2 (x86_64)
 - **Interpreter:** Python 3.11.18 (CPython) in conda environment `cs251_t6`
 - **Libraries:** `matplotlib 3.11.2`, `numpy 2.4.6`, `pandas 3.1.0`, `pytest 9.1.1`
-- **Controls:** Seed `251`, `time.perf_counter_ns()`, median of `7` repetitions, `60 s` cap per run, separate `tracemalloc` & instrumented passes.
+- **Controls:** Seed `251`, `time.perf_counter_ns()`, separate `tracemalloc` and instrumented passes. Of 300 stored timing rows, 299 use seven repetitions and one uses three. The historical 60-second threshold is checked after a call returns; the live API instead uses a killable 12-second worker. See the [detailed guide](ALGORITHMS_AND_WEBSITE_README.md#13-how-execution-and-measurement-work) for the distinction.
